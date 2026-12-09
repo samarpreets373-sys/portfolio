@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMAR - Calculator Project</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+/* PROJECT SECTION */
+#projects {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+#projects h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+#projects h1 span {
+    color: #d6ae62;
+}
+
+.subtitle {
+    color: #c4cbd8;
+    margin-bottom: 40px;
+}
+
+/* PROJECT CARD */
+.project-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.project-card {
+    background: #17243a;
+    width: 370px;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #34445e;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: #d6ae62;
+}
+
+.project-card h2 {
+    color: #d6ae62;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: #c4cbd8;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* CALCULATOR */
+.calculator {
+    background: #0b1120;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+#display {
+    width: 100%;
+    height: 65px;
+    background: #263750;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 27px;
+    text-align: right;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.buttons button {
+    height: 52px;
+    font-size: 19px;
+    border: none;
+    border-radius: 8px;
+    background: #263750;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.buttons button:hover {
+    background: #425675;
+}
+
+.buttons .operator {
+    color: #d6ae62;
+    background: #344b68;
+}
+
+.buttons .equal {
+    background: #d6ae62;
+    color: #101a2e;
+    font-weight: bold;
+}
+
+.buttons .clear {
+    background: #a33d3d;
+    color: white;
+}
+
+.tags {
+    margin-top: 20px;
+}
+
+.tags span {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #263750;
+    color: #d6ae62;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 3px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #c4cbd8;
+    background: #101a2e;
+}
+
+@media(max-width: 500px) {
+    #projects h1 {
+        font-size: 30px;
+    }
+
+    .project-card {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PROJECT SECTION -->
+<section id="projects">
+
+    <h1>Our <span>Projects</span></h1>
+
+    <p class="subtitle">
+        Explore our creative and professional projects.
+    </p>
+
+    <div class="project-container">
+
+        <!-- CALCULATOR PROJECT -->
+        <div class="project-card">
+
+            <h2>🧮 Smart Calculator</h2>
+
+            <p>
+                A modern calculator developed using
+                HTML, CSS and JavaScript.
+            </p>
+
+            <div class="calculator">
+
+                <input type="text" id="display"
+                placeholder="0" readonly>
+
+                <div class="buttons">
+
+                    <button class="clear" onclick="clearDisplay()">AC</button>
+                    <button class="operator" onclick="deleteLast()">DEL</button>
+                    <button class="operator" onclick="append('%')">%</button>
+                    <button class="operator" onclick="append('/')">÷</button>
+
+                    <button onclick="append('7')">7</button>
+                    <button onclick="append('8')">8</button>
+                    <button onclick="append('9')">9</button>
+                    <button class="operator" onclick="append('*')">×</button>
+
+                    <button onclick="append('4')">4</button>
+                    <button onclick="append('5')">5</button>
+                    <button onclick="append('6')">6</button>
+                    <button class="operator" onclick="append('-')">−</button>
+
+                    <button onclick="append('1')">1</button>
+                    <button onclick="append('2')">2</button>
+                    <button onclick="append('3')">3</button>
+                    <button class="operator" onclick="append('+')">+</button>
+
+                    <button onclick="append('0')">0</button>
+                    <button onclick="append('.')">.</button>
+                    <button class="equal" onclick="calculate()">=</button>
+
+                </div>
+
+            </div>
+
+            <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 SAMAR. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// ADD VALUE
+function append(value) {
+    let display = document.getElementById("display");
+
+    if (display.value === "Error") {
+        display.value = "";
+    }
+
+    display.value += value;
+}
+
+// CLEAR DISPLAY
+function clearDisplay() {
+    document.getElementById("display").value = "";
+}
+
+// DELETE LAST VALUE
+function deleteLast() {
+    let display = document.getElementById("display");
+
+    display.value = display.value.slice(0, -1);
+}
+
+// CALCULATE RESULT
+function calculate() {
+
+    let display = document.getElementById("display");
+    let expression = display.value;
+
+    if (!/^[0-9+\-*/%.() ]+$/.test(expression)) {
+        display.value = "Error";
+        return;
+    }
+
+    try {
+        let result = Function(
+            '"use strict"; return (' + expression + ')'
+        )();
+
+        if (!Number.isFinite(result)) {
+            display.value = "Error";
+        } else {
+            display.value = String(
+                Number(result.toFixed(10))
+            );
+        }
+
+    } catch {
+        display.value = "Error";
+    }
+}
+
+</script>
+
+</body>
+</html>
